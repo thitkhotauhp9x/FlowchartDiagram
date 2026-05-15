@@ -4,13 +4,13 @@ from langchain_openai import ChatOpenAI
 import networkx as nx
 import matplotlib.pyplot as plt
 
-from hat.cat.diagrams.flowchart.models.flow_chart import FlowChart
-from hat.cat.diagrams.flowchart.models.input_agent import InputAgent
-from hat.cat.diagrams.flowchart.tools.decision_creator import create_decision
-from hat.cat.diagrams.flowchart.tools.flow_chart_getter import get_flowchart
-from hat.cat.diagrams.flowchart.tools.flow_creator import create_flow
-from hat.cat.diagrams.flowchart.tools.process_creator import create_process
-from hat.cat.diagrams.flowchart.tools.terminator_creator import create_terminator
+from flowchart_diagram.models.flow_chart import FlowChart
+from flowchart_diagram.models.input_agent import InputAgent
+from flowchart_diagram.tools.decision_creator import create_decision
+from flowchart_diagram.tools.flow_chart_getter import get_flowchart
+from flowchart_diagram.tools.flow_creator import create_flow
+from flowchart_diagram.tools.process_creator import create_process
+from flowchart_diagram.tools.terminator_creator import create_terminator
 
 
 def main():

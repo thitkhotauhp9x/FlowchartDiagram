@@ -1,10 +1,10 @@
 from langchain_core.tools import tool
 
-from hat.cat.diagrams.flowchart.databases.flowchart import append_element
-from hat.cat.diagrams.flowchart.models.elements.decision import Decision
-from hat.cat.diagrams.flowchart.models.elements.element_type import ElementType
-# from hat.cat.diagrams.flowchart.main import flowchart
-from hat.cat.diagrams.flowchart.models.ids.decision_id import DecisionId
+from flowchart_diagram.databases.flowchart import append_element
+from flowchart_diagram.models.elements.decision import Decision
+from flowchart_diagram.models.elements.element_type import ElementType
+# from flowchart_diagram.main import flowchart
+from flowchart_diagram.models.ids.decision_id import DecisionId
 
 
 @tool

@@ -1,9 +1,9 @@
 from langchain_core.tools import tool
 
-from hat.cat.diagrams.flowchart.databases.flowchart import append_element
-from hat.cat.diagrams.flowchart.models.elements.element_type import ElementType
-from hat.cat.diagrams.flowchart.models.elements.process import Process
-from hat.cat.diagrams.flowchart.models.ids.process_id import ProcessId
+from flowchart_diagram.databases.flowchart import append_element
+from flowchart_diagram.models.elements.element_type import ElementType
+from flowchart_diagram.models.elements.process import Process
+from flowchart_diagram.models.ids.process_id import ProcessId
 
 
 @tool

@@ -1,5 +1,5 @@
-from hat.cat.diagrams.flowchart.models.elements.base_element import BaseElement
-from hat.cat.diagrams.flowchart.models.ids.process_id import ProcessId
+from flowchart_diagram.models.elements.base_element import BaseElement
+from flowchart_diagram.models.ids.process_id import ProcessId
 
 
 class Process(BaseElement):

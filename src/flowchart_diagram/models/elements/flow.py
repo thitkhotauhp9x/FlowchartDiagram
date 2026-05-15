@@ -1,8 +1,8 @@
-from hat.cat.diagrams.flowchart.models.elements.base_element import BaseElement
-from hat.cat.diagrams.flowchart.models.ids.decision_id import DecisionId
-from hat.cat.diagrams.flowchart.models.ids.flow_id import FlowId
-from hat.cat.diagrams.flowchart.models.ids.process_id import ProcessId
-from hat.cat.diagrams.flowchart.models.ids.terminator_id import TerminatorId
+from flowchart_diagram.models.elements.base_element import BaseElement
+from flowchart_diagram.models.ids.decision_id import DecisionId
+from flowchart_diagram.models.ids.flow_id import FlowId
+from flowchart_diagram.models.ids.process_id import ProcessId
+from flowchart_diagram.models.ids.terminator_id import TerminatorId
 
 
 class Flow(BaseElement):

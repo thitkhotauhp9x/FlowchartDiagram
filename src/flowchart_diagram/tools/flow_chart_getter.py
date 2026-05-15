@@ -1,7 +1,7 @@
 from langchain_core.tools import tool
 
-from hat.cat.diagrams.flowchart.databases.flowchart import FLOWCHART
-from hat.cat.diagrams.flowchart.models.flow_chart import FlowChart
+from flowchart_diagram.databases.flowchart import FLOWCHART
+from flowchart_diagram.models.flow_chart import FlowChart
 
 
 @tool

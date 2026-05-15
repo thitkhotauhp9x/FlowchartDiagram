@@ -1,11 +1,11 @@
 from contextvars import ContextVar
 
-from hat.cat.diagrams.flowchart.models.elements.flow import Flow
-from hat.cat.diagrams.flowchart.models.elements.process import Process
-from hat.cat.diagrams.flowchart.models.flow_chart import FlowChart
-from hat.cat.diagrams.flowchart.models.elements.base_element import BaseElement
-from hat.cat.diagrams.flowchart.models.elements.terminator import Terminator
-from hat.cat.diagrams.flowchart.models.elements.decision import Decision
+from flowchart_diagram.models.elements.flow import Flow
+from flowchart_diagram.models.elements.process import Process
+from flowchart_diagram.models.flow_chart import FlowChart
+from flowchart_diagram.models.elements.base_element import BaseElement
+from flowchart_diagram.models.elements.terminator import Terminator
+from flowchart_diagram.models.elements.decision import Decision
 
 
 FLOWCHART = ContextVar[FlowChart]("FlowChart", default=FlowChart())
