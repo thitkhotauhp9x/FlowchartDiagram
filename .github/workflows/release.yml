@@ -17,10 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write
-    environment:
-      name: pypi
-      url: https://pypi.org/project/flowchart-diagram/
     steps:
       - name: Check out source
         uses: actions/checkout@v5
@@ -56,7 +52,7 @@ jobs:
           PY
 
       - name: Install Poetry
-        run: pipx install poetry
+        run: pipx install "poetry==2.5.3"
 
       - name: Install locked dependencies
         run: poetry install --no-interaction
@@ -82,6 +78,22 @@ jobs:
           path: dist/*
           if-no-files-found: error
           retention-days: 30
+
+  publish:
+    name: Publish distributions to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/flowchart-diagram/
+    permissions:
+      id-token: write
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: python-distributions
+          path: dist/
 
       - name: Publish package to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
