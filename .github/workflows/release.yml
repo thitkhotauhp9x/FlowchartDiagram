@@ -3,14 +3,12 @@ name: Release
 on:
   release:
     types: [published]
-  workflow_dispatch:
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ github.event.release.tag_name }}
   cancel-in-progress: false
 
 jobs:
@@ -19,7 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.release.tag_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -32,6 +32,9 @@ jobs:
 
       - name: Install locked dependencies
         run: poetry install --no-interaction
+
+      - name: Install test tooling
+        run: poetry run python -m pip install pytest
 
       - name: Verify project metadata
         run: poetry check
@@ -55,22 +58,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-  publish:
-    name: Publish to PyPI (trusted publishing)
-    needs: build
-    if: github.event_name == 'release'
-    runs-on: ubuntu-latest
-    environment:
-      name: pypi
-      url: https://pypi.org/p/flowchart-diagram
-    permissions:
-      id-token: write
-    steps:
-      - name: Download distributions
-        uses: actions/download-artifact@v4
-        with:
-          name: python-distributions
-          path: dist/
-
-      - name: Publish package
+      - name: Publish package to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
