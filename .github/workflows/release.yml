@@ -15,6 +15,12 @@ jobs:
   build:
     name: Build Python distributions
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    environment:
+      name: pypi
+      url: https://pypi.org/project/flowchart-diagram/
     steps:
       - name: Check out source
         uses: actions/checkout@v5
@@ -25,6 +31,29 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.14"
+
+      - name: Verify release tag matches package version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          python - <<'PY'
+          import os
+          import tomllib
+          from pathlib import Path
+
+          project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
+          package_version = project["version"]
+          release_tag = os.environ["RELEASE_TAG"]
+          normalized_tag = release_tag.removeprefix("v")
+
+          if normalized_tag != package_version:
+              raise SystemExit(
+                  f"Release tag {release_tag!r} does not match "
+                  f"project version {package_version!r}."
+              )
+
+          print(f"Release tag matches package version: {package_version}")
+          PY
 
       - name: Install Poetry
         run: pipx install poetry
